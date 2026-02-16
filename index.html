@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA/QC Testing System - Complete with Traceability</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #10B981;
+            --primary-dark: #059669;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --info: #3B82F6;
+            --success: #10B981;
+            --bg: #0F172A;
+            --surface: #1E293B;
+            --surface-light: #334155;
+            --text: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border: #334155;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* ===== LOGIN PAGE ===== */
+        #loginPage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg) 0%, var(--surface) 100%);
+        }
+        
+        #loginPage.hidden { display: none; }
+        
+        .login-card {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .login-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-logo .logo-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .login-logo h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, #60A5FA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .login-logo p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text);
+        }
+        
+        .form-input, select.form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.9375rem;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        
+        .form-input:focus, select.form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        
+        .btn {
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+        
+        .demo-info {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+        }
+        
+        .demo-info h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #93C5FD;
+        }
+        
+        .demo-credentials {
+            font-family: 'Courier New', monospace;
+            font-size: 0.8125rem;
+            line-height: 1.8;
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            display: none;
+        }
+        
+        .alert.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #FCA5A5;
+        }
+        
+        .alert.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #6EE7B7;
+        }
+        
+        /* ===== MAIN APP ===== */
+        #app {
+            display: none;
+        }
+        
+        #app.active {
+            display: flex;
+            height: 100vh;
+        }
+        
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 260px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        
+        .logo {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .logo h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        .user-profile {
+            padding: 1rem;
+            margin: 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .user-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text);
+        }
+        
+        .user-role {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        .logout-btn {
+            width: 100%;
+            background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.3);
+            color: #FCA5A5;
+        }
+        
+        .nav {
+            flex: 1;
+            padding: 1rem 0;
+        }
+        
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .nav-section-title {
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .nav-item {
+            padding: 0.75rem 1.5rem;
+            margin: 0.25rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9375rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-icon {
+            font-size: 1.125rem;
+        }
+        
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            background: var(--bg);
+        }
+        
+        .page {
+            display: none;
+            padding: 2rem;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-header {
+            margin-bottom: 2rem;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .project-selector {
+            padding: 0.5rem 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .content-card {
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        th {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            background: rgba(15, 23, 42, 0.5);
+        }
+        
+        td {
+            font-size: 0.9375rem;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-badge.passed, .status-badge.success, .status-badge.approved {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6EE7B7;
+        }
+        
+        .status-badge.failed, .status-badge.danger, .status-badge.open {
+            background: rgba(239, 68, 68, 0.2);
+            color: #FCA5A5;
+        }
+        
+        .status-badge.pending, .status-badge.warning, .status-badge.draft {
+            background: rgba(245, 158, 11, 0.2);
+            color: #FCD34D;
+        }
+        
+        .status-badge.blocked, .status-badge.info, .status-badge.active {
+            background: rgba(59, 130, 246, 0.2);
+            color: #93C5FD;
+        }
+        
+        .priority-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        
+        .priority-dot.critical {
+            background: #EF4444;
+        }
+        
+        .priority-dot.high {
+            background: #F59E0B;
+        }
+        
+        .priority-dot.medium {
+            background: #3B82F6;
+        }
+        
+        .priority-dot.low {
+            background: #6B7280;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+        
+        .link-badge {
+            display: inline-block;
+            padding: 0.125rem 0.5rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: #93C5FD;
+            margin-right: 0.25rem;
+        }
+        
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--surface);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        textarea.form-input {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        /* ===== NOTIFICATION ===== */
+        .notification {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            font-weight: 600;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .notification.success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .notification.error {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .notification.warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage">
+        <div class="login-card">
+            <div class="login-logo">
+                <div class="logo-icon">🔬</div>
+                <h1>QA/QC Testing System</h1>
+                <p>Professional Testing Management Platform</p>
+            </div>
+            
+            <div id="loginAlert" class="alert"></div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-input" value="sarah.j@qatest.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="loginPassword" class="form-input" value="password123" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+            
+            <div class="demo-info">
+                <h3>🔐 Demo Credentials</h3>
+                <div class="demo-credentials">
+                    <div><strong>Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0a796b786b6224604a7b6b7e6f797e24696567">[email&#160;protected]</a></div>
+                    <div><strong>Password:</strong> password123</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MAIN APP -->
+    <div id="app">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>QA/QC Testing System</h1>
+                <p class="logo-subtitle">v2.0 | End-to-End Traceability</p>
+            </div>
+            
+            <div class="user-profile">
+                <div class="user-header">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Loading...</div>
+                        <div class="user-role" id="userRole">QA Engineer</div>
+                    </div>
+                </div>
+                <button class="btn btn-sm logout-btn" onclick="handleLogout()">🚪 Logout</button>
+            </div>
+            
+            <nav class="nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Overview</div>
+                    <div class="nav-item active" onclick="showPage('dashboard')">
+                        <span class="nav-icon">📊</span>
+                        <span>Dashboard</span>
+                    </div>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Testing Workflow</div>
+                    <div class="nav-item" onclick="showPage('projects')">
+                        <span class="nav-icon">📁</span>
+                        <span>Projects</span>
+                    </div>
+                    <div class="nav-item" onclick="showPage('requirements')">
+                        <span class="nav-icon">📋</span>
+                        <span>Requirements</span>
+                    </div>
+                    <div class="nav-item" onclick="showPage('testCases')">
+                        <span class="nav-icon">📝</span>
+                        <span>Test Cases</span>
+                    </div>
+                    <div class="nav-item" onclick="showPage('executions')">
+                        <span class="nav-icon">▶️</span>
+                        <span>Test Execution</span>
+                    </div>
+                    <div class="nav-item" onclick="showPage('defects')">
+                        <span class="nav-icon">🐛</span>
+                        <span>Defects</span>
+                    </div>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Planning & Reports</div>
+                    <div class="nav-item" onclick="showPage('testPlans')">
+                        <span class="nav-icon">📑</span>
+                        <span>Test Plans</span>
+                    </div>
+                    <div class="nav-item" onclick="showPage('rtm')">
+                        <span class="nav-icon">🔗</span>
+                        <span>RTM</span>
+                    </div>
+                    <div class="nav-item" onclick="showPage('reports')">
+                        <span class="nav-icon">📄</span>
+                        <span>Reports</span>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- DASHBOARD PAGE -->
+            <div id="dashboard" class="page active">
+                <div class="page-header">
+                    <div class="header-top">
+                        <div>
+                            <h1 class="page-title">Dashboard</h1>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Overview of all testing activities</p>
+                        </div>
+                        <div class="header-actions">
+                            <select id="dashboardProjectSelector" class="project-selector" onchange="filterDashboard()">
+                                <option value="">All Projects</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Active Projects</div>
+                        <div class="stat-value" id="totalProjects">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Requirements</div>
+                        <div class="stat-value" id="totalRequirements">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Test Cases</div>
+                        <div class="stat-value" id="totalTestCases">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Test Executions</div>
+                        <div class="stat-value" id="totalExecutions">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Pass Rate</div>
+                        <div class="stat-value" id="passRate">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Active Defects</div>
+                        <div class="stat-value" id="activeDefects">0</div>
+                    </div>
+                </div>
+                
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Active Projects</h3>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Project Name</th>
+                                    <th>Industry</th>
+                                    <th>Requirements</th>
+                                    <th>Test Cases</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardProjectsTable">
+                                <tr><td colspan="5" class="empty-state">No projects yet. Create a project to get started!</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROJECTS PAGE -->
+            <div id="projects" class="page">
+                <div class="page-header">
+                    <div class="header-top">
+                        <div>
+                            <h1 class="page-title">Projects</h1>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Manage testing projects</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="openModal('createProjectModal')">+ Create Project</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Project Name</th>
+                                    <th>Industry</th>
+                                    <th>Status</th>
+                                    <th>Start Date</th>
+                                    <th>Created By</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="projectsTable">
+                                <tr><td colspan="7" class="empty-state">No projects yet. Click "Create Project" to add one.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- REQUIREMENTS PAGE -->
+            <div id="requirements" class="page">
+                <div class="page-header">
+                    <div class="header-top">
+                        <div>
+                            <h1 class="page-title">Requirements</h1>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Manage project requirements</p>
+                        </div>
+                        <div class="header-actions">
+                            <select id="reqProjectSelector" class="project-selector" onchange="loadRequirements()">
+                                <option value="">All Projects</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="openModal('createRequirementModal')">+ Add Requirement</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Project</th>
+                                    <th>Type</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Test Cases</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requirementsTable">
+                                <tr><td colspan="7" class="empty-state">No requirements yet. Select a project and add requirements.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TEST CASES PAGE -->
+            <div id="testCases" class="page">
+                <div class="page-header">
+                    <div class="header-top">
+                        <div>
+                            <h1 class="page-title">Test Cases</h1>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Design and manage test cases</p>
+                        </div>
+                        <div class="header-actions">
+                            <select id="tcProjectSelector" class="project-selector" onchange="loadTestCases()">
+                                <option value="">All Projects</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="openModal('createTestCaseModal')">+ Create Test Case</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Project</th>
+                                    <th>Requirement</th>
+                                    <th>Type</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="testCasesTable">
+                                <tr><td colspan="8" class="empty-state">No test cases yet. Click "Create Test Case" to add one.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- EXECUTIONS PAGE -->
+            <div id="executions" class="page">
+                <div class="page-header">
+                    <div class="header-top">
+                        <div>
+                            <h1 class="page-title">Test Execution</h1>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Track test execution results</p>
+                        </div>
+                        <div class="header-actions">
+                            <select id="exeProjectSelector" class="project-selector" onchange="loadExecutions()">
+                                <option value="">All Projects</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Execution ID</th>
+                                    <th>Test Case</th>
+                                    <th>Project</th>
+                                    <th>Status</th>
+                                    <th>Defect</th>
+                                    <th>Executed By</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="executionsTable">
+                                <tr><td colspan="7" class="empty-state">No executions yet. Execute a test case to see results here.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DEFECTS PAGE -->
+            <div id="defects" class="page">
+                <div class="page-header">
+                    <div class="header-top">
+                        <div>
+                            <h1 class="page-title">Defect Tracking</h1>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Manage and track defects</p>
+                        </div>
+                        <div class="header-actions">
+                            <select id="defProjectSelector" class="project-selector" onchange="loadDefects()">
+                                <option value="">All Projects</option>
+                            </select>
+                            <button class="btn btn-danger" onclick="openModal('reportDefectModal')">🐛 Report Defect</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Defects</div>
+                        <div class="stat-value" id="defectTotal">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Open</div>
+                        <div class="stat-value" style="color: var(--danger);" id="defectOpen">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">In Progress</div>
+                        <div class="stat-value" style="color: var(--warning);" id="defectInProgress">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Resolved</div>
+                        <div class="stat-value" style="color: var(--success);" id="defectResolved">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Closed</div>
+                        <div class="stat-value" style="color: var(--text-secondary);" id="defectClosed">0</div>
+                    </div>
+                </div>
+                
+                <div class="content-card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Project</th>
+                                    <th>Execution</th>
+                                    <th>Test Case</th>
+                                    <th>Severity</th>
+                                    <th>Status</th>
+                                    <th>Reported By</th>
+                                </tr>
+                            </thead>
+                            <tbody id="defectsTable">
+                                <tr><td colspan="8" class="empty-state">No defects reported yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TEST PLANS PAGE -->
+            <div id="testPlans" class="page">
+                <div class="page-header">
+                    <div class="header-top">
+                        <div>
+                            <h1 class="page-title">Test Plans</h1>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Organize testing strategy</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="openModal('createTestPlanModal')">+ New Test Plan</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Plan ID</th>
+                                    <th>Name</th>
+                                    <th>Project</th>
+                                    <th>Industry</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody id="testPlansTable">
+                                <tr><td colspan="6" class="empty-state">No test plans yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RTM PAGE -->
+            <div id="rtm" class="page">
+                <div class="page-header">
+                    <div class="header-top">
+                        <div>
+                            <h1 class="page-title">Requirements Traceability Matrix</h1>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem;">End-to-end traceability</p>
+                        </div>
+                        <div class="header-actions">
+                            <select id="rtmProjectSelector" class="project-selector" onchange="loadRTM()">
+                                <option value="">Select Project</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Requirement</th>
+                                    <th>Test Case(s)</th>
+                                    <th>Execution Status</th>
+                                    <th>Defects</th>
+                                    <th>Coverage</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rtmTable">
+                                <tr><td colspan="5" class="empty-state">Select a project to view traceability matrix.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- REPORTS PAGE -->
+            <div id="reports" class="page">
+                <div class="page-header">
+                    <div class="header-top">
+                        <div>
+                            <h1 class="page-title">Generate Reports</h1>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem;">Comprehensive testing reports</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card" style="cursor: pointer;" onclick="generateReport('summary')">
+                        <div class="stat-label">📊 Test Summary Report</div>
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 0.5rem;">Comprehensive overview of testing activities</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Generate Report</button>
+                    </div>
+                    
+                    <div class="stat-card" style="cursor: pointer;" onclick="generateReport('traceability')">
+                        <div class="stat-label">🔗 Traceability Report</div>
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 0.5rem;">Requirements to defects traceability</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Generate Report</button>
+                    </div>
+                    
+                    <div class="stat-card" style="cursor: pointer;" onclick="generateReport('defects')">
+                        <div class="stat-label">🐛 Defect Analysis Report</div>
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 0.5rem;">Detailed defect metrics and trends</p>
+                        <button class="btn btn-danger" style="margin-top: 1rem; width: 100%;">Generate Report</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- CREATE PROJECT MODAL -->
+    <div id="createProjectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Project</h3>
+                <button class="modal-close" onclick="closeModal('createProjectModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Project Name *</label>
+                    <input type="text" id="projName" class="form-input" placeholder="e.g., Healthcare Portal" required>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Industry *</label>
+                        <select id="projIndustry" class="form-input" required>
+                            <option value="">Select Industry</option>
+                            <option>Healthcare</option>
+                            <option>Real Estate</option>
+                            <option>Food & Beverage</option>
+                            <option>Brokerage</option>
+                            <option>AI/ML</option>
+                            <option>Banking</option>
+                            <option>Oil & Gas</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Start Date *</label>
+                        <input type="date" id="projStartDate" class="form-input" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="projDescription" class="form-input" placeholder="Project description..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('createProjectModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitProject()">Create Project</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CREATE REQUIREMENT MODAL -->
+    <div id="createRequirementModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add Requirement</h3>
+                <button class="modal-close" onclick="closeModal('createRequirementModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Project *</label>
+                    <select id="reqProject" class="form-input" required>
+                        <option value="">Select Project</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Requirement Title *</label>
+                    <input type="text" id="reqTitle" class="form-input" placeholder="e.g., User login functionality" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Description *</label>
+                    <textarea id="reqDescription" class="form-input" placeholder="Detailed requirement description..." required></textarea>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Type *</label>
+                        <select id="reqType" class="form-input" required>
+                            <option>Functional</option>
+                            <option>Non-Functional</option>
+                            <option>Performance</option>
+                            <option>Security</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Priority *</label>
+                        <select id="reqPriority" class="form-input" required>
+                            <option>Critical</option>
+                            <option>High</option>
+                            <option>Medium</option>
+                            <option>Low</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('createRequirementModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitRequirement()">Add Requirement</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CREATE TEST CASE MODAL -->
+    <div id="createTestCaseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Test Case</h3>
+                <button class="modal-close" onclick="closeModal('createTestCaseModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Project *</label>
+                        <select id="tcProject" class="form-input" onchange="loadRequirementsForTestCase()" required>
+                            <option value="">Select Project</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Requirement *</label>
+                        <select id="tcRequirement" class="form-input" required>
+                            <option value="">Select Project First</option>
+                        </select>
+                        <small id="reqHint" style="color: var(--text-secondary); font-size: 0.75rem; display: none; margin-top: 0.5rem;">
+                            ⚠️ No requirements found for this project. Add requirements first in the Requirements tab.
+                        </small>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Test Case Title *</label>
+                    <input type="text" id="tcTitle" class="form-input" placeholder="e.g., Test login functionality" required>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Test Type *</label>
+                        <select id="tcType" class="form-input" required>
+                            <option value="">Select Type</option>
+                            <option>Functional</option>
+                            <option>Security</option>
+                            <option>Performance</option>
+                            <option>Integration</option>
+                            <option>Regression</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Priority *</label>
+                        <select id="tcPriority" class="form-input" required>
+                            <option>Critical</option>
+                            <option>High</option>
+                            <option>Medium</option>
+                            <option>Low</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Preconditions</label>
+                    <textarea id="tcPreconditions" class="form-input" placeholder="Prerequisites before testing..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Test Steps</label>
+                    <textarea id="tcSteps" class="form-input" placeholder="1. Step one\n2. Step two\n3. Step three..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Expected Result</label>
+                    <textarea id="tcExpected" class="form-input" placeholder="Expected outcome..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('createTestCaseModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitTestCase()">Create Test Case</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- REPORT DEFECT MODAL -->
+    <div id="reportDefectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Report Defect</h3>
+                <button class="modal-close" onclick="closeModal('reportDefectModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="defExecutionId">
+                <input type="hidden" id="defTestCaseId">
+                
+                <div class="form-group">
+                    <label class="form-label">Project *</label>
+                    <select id="defProject" class="form-input" required>
+                        <option value="">Select Project</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Defect Title *</label>
+                    <input type="text" id="defTitle" class="form-input" placeholder="e.g., Login button not responding" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Description *</label>
+                    <textarea id="defDescription" class="form-input" placeholder="Describe the defect in detail..." required></textarea>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Severity *</label>
+                        <select id="defSeverity" class="form-input" required>
+                            <option>Critical</option>
+                            <option>High</option>
+                            <option>Medium</option>
+                            <option>Low</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Priority *</label>
+                        <select id="defPriority" class="form-input" required>
+                            <option>Critical</option>
+                            <option>High</option>
+                            <option>Medium</option>
+                            <option>Low</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Steps to Reproduce</label>
+                    <textarea id="defSteps" class="form-input" placeholder="1. Navigate to...\n2. Click on...\n3. Observe..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('reportDefectModal')">Cancel</button>
+                <button class="btn btn-danger" onclick="submitDefect()">Report Defect</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CREATE TEST PLAN MODAL -->
+    <div id="createTestPlanModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Test Plan</h3>
+                <button class="modal-close" onclick="closeModal('createTestPlanModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Project *</label>
+                    <select id="planProject" class="form-input" required>
+                        <option value="">Select Project</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Plan Name *</label>
+                    <input type="text" id="planName" class="form-input" placeholder="e.g., Sprint 10 Testing Plan" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="planDescription" class="form-input" placeholder="Describe the scope and objectives..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('createTestPlanModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitTestPlan()">Create Plan</button>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // ===== DATA STORAGE =====
+        const USERS = [
+            { email: 'sarah.j@qatest.com', password: 'password123', name: 'Sarah Johnson', role: 'Senior QA Engineer' },
+            { email: 'michael.c@qatest.com', password: 'password123', name: 'Michael Chen', role: 'QA Lead' },
+            { email: 'alex.r@qatest.com', password: 'password123', name: 'Alex Rodriguez', role: 'QA Engineer' }
+        ];
+        
+        let currentUser = null;
+        let data = {
+            projects: [],
+            requirements: [],
+            testCases: [],
+            executions: [],
+            defects: [],
+            testPlans: []
+        };
+        
+        // Load from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('qaTestingDataV2');
+            if (saved) {
+                data = JSON.parse(saved);
+            }
+        }
+        
+        // Save to localStorage
+        function saveData() {
+            localStorage.setItem('qaTestingDataV2', JSON.stringify(data));
+        }
+        
+        // ===== AUTH =====
+        function handleLogin(e) {
+            e.preventDefault();
+            console.log('Login attempt started');
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            console.log('Email:', email);
+            console.log('Password:', password ? '****' : 'empty');
+            console.log('Available users:', USERS);
+            
+            const user = USERS.find(u => u.email === email && u.password === password);
+            
+            console.log('User found:', user);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                console.log('Login successful, showing app');
+                showApp();
+            } else {
+                console.log('Login failed - invalid credentials');
+                showLoginAlert('Invalid credentials. Please check email and password.', 'error');
+            }
+        }
+        
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('app').classList.remove('active');
+            document.getElementById('loginPage').classList.remove('hidden');
+            showNotification('✅ Logged out successfully');
+        }
+        
+        function showApp() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('app').classList.add('active');
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userRole').textContent = currentUser.role;
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            updateProjectSelectors();
+            loadDashboard();
+        }
+        
+        function showLoginAlert(message, type) {
+            const alert = document.getElementById('loginAlert');
+            alert.textContent = message;
+            alert.className = `alert ${type}`;
+            alert.style.display = 'block';
+            setTimeout(() => alert.style.display = 'none', 5000);
+        }
+        
+        function clearCache() {
+            if (confirm('This will clear all stored data and reload the page. Continue?')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+        
+        // ===== NAVIGATION =====
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (pageId === 'dashboard') loadDashboard();
+            if (pageId === 'projects') loadProjects();
+            if (pageId === 'requirements') loadRequirements();
+            if (pageId === 'testCases') loadTestCases();
+            if (pageId === 'executions') loadExecutions();
+            if (pageId === 'defects') loadDefects();
+            if (pageId === 'testPlans') loadTestPlans();
+            if (pageId === 'rtm') loadRTM();
+        }
+        
+        // ===== MODALS =====
+        function openModal(modalId) {
+            // Update project dropdowns before opening
+            updateProjectSelectors();
+            
+            // If opening test case modal, clear requirement dropdown
+            if (modalId === 'createTestCaseModal') {
+                const reqSelector = document.getElementById('tcRequirement');
+                reqSelector.innerHTML = '<option value="">Select Project First</option>';
+            }
+            
+            document.getElementById(modalId).classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        // ===== NOTIFICATIONS =====
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+        
+        // ===== ID GENERATOR =====
+        function generateId(prefix) {
+            return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+        }
+        
+        // ===== UPDATE PROJECT SELECTORS =====
+        function updateProjectSelectors() {
+            const selectors = [
+                'dashboardProjectSelector',
+                'reqProjectSelector',
+                'tcProjectSelector',
+                'exeProjectSelector',
+                'defProjectSelector',
+                'rtmProjectSelector',
+                'projProject',
+                'reqProject',
+                'tcProject',
+                'defProject',
+                'planProject'
+            ];
+            
+            selectors.forEach(selectorId => {
+                const selector = document.getElementById(selectorId);
+                if (selector) {
+                    const currentValue = selector.value;
+                    const hasAllOption = selector.querySelector('option[value=""]')?.textContent.includes('All');
+                    selector.innerHTML = hasAllOption 
+                        ? '<option value="">All Projects</option>'
+                        : '<option value="">Select Project</option>';
+                    
+                    data.projects.forEach(proj => {
+                        const option = document.createElement('option');
+                        option.value = proj.id;
+                        option.textContent = proj.name;
+                        selector.appendChild(option);
+                    });
+                    
+                    if (currentValue) selector.value = currentValue;
+                }
+            });
+        }
+        
+        // ===== DASHBOARD =====
+        function loadDashboard() {
+            const projectFilter = document.getElementById('dashboardProjectSelector').value;
+            
+            const filteredReqs = projectFilter ? data.requirements.filter(r => r.projectId === projectFilter) : data.requirements;
+            const filteredTCs = projectFilter ? data.testCases.filter(tc => tc.projectId === projectFilter) : data.testCases;
+            const filteredExes = projectFilter ? data.executions.filter(e => e.projectId === projectFilter) : data.executions;
+            const filteredDefs = projectFilter ? data.defects.filter(d => d.projectId === projectFilter) : data.defects;
+            
+            const passedExecutions = filteredExes.filter(e => e.status === 'Passed').length;
+            const passRate = filteredExes.length > 0 ? ((passedExecutions / filteredExes.length) * 100).toFixed(1) : 0;
+            const activeDefects = filteredDefs.filter(d => d.status === 'Open').length;
+            
+            document.getElementById('totalProjects').textContent = projectFilter ? '1' : data.projects.length;
+            document.getElementById('totalRequirements').textContent = filteredReqs.length;
+            document.getElementById('totalTestCases').textContent = filteredTCs.length;
+            document.getElementById('totalExecutions').textContent = filteredExes.length;
+            document.getElementById('passRate').textContent = passRate + '%';
+            document.getElementById('activeDefects').textContent = activeDefects;
+            
+            // Projects table
+            const projectsTbody = document.getElementById('dashboardProjectsTable');
+            if (data.projects.length === 0) {
+                projectsTbody.innerHTML = '<tr><td colspan="5" class="empty-state">No projects yet. Create a project to get started!</td></tr>';
+            } else {
+                const projectsToShow = projectFilter 
+                    ? data.projects.filter(p => p.id === projectFilter)
+                    : data.projects;
+                    
+                projectsTbody.innerHTML = projectsToShow.map(p => {
+                    const reqCount = data.requirements.filter(r => r.projectId === p.id).length;
+                    const tcCount = data.testCases.filter(tc => tc.projectId === p.id).length;
+                    return `
+                        <tr>
+                            <td><strong>${p.name}</strong></td>
+                            <td><span class="status-badge info">${p.industry}</span></td>
+                            <td>${reqCount}</td>
+                            <td>${tcCount}</td>
+                            <td><span class="status-badge active">${p.status}</span></td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+        
+        function filterDashboard() {
+            loadDashboard();
+        }
+        
+        // ===== PROJECTS =====
+        function loadProjects() {
+            const tbody = document.getElementById('projectsTable');
+            if (data.projects.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No projects yet. Click "Create Project" to add one.</td></tr>';
+            } else {
+                tbody.innerHTML = data.projects.map(proj => `
+                    <tr>
+                        <td><strong>${proj.id}</strong></td>
+                        <td>${proj.name}</td>
+                        <td><span class="status-badge info">${proj.industry}</span></td>
+                        <td><span class="status-badge active">${proj.status}</span></td>
+                        <td>${new Date(proj.startDate).toLocaleDateString()}</td>
+                        <td>${proj.createdBy}</td>
+                        <td><button class="btn btn-sm btn-primary" onclick="selectProject('${proj.id}')">Select</button></td>
+                    </tr>
+                `).join('');
+            }
+        }
+        
+        function submitProject() {
+            const name = document.getElementById('projName').value;
+            const industry = document.getElementById('projIndustry').value;
+            const startDate = document.getElementById('projStartDate').value;
+            
+            if (!name || !industry || !startDate) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const project = {
+                id: generateId('PROJ'),
+                name,
+                industry,
+                startDate,
+                status: 'Active',
+                description: document.getElementById('projDescription').value,
+                createdBy: currentUser.name,
+                createdAt: new Date().toISOString()
+            };
+            
+            data.projects.push(project);
+            saveData();
+            closeModal('createProjectModal');
+            showNotification('✅ Project created successfully!');
+            
+            // Clear form
+            document.getElementById('projName').value = '';
+            document.getElementById('projDescription').value = '';
+            
+            updateProjectSelectors();
+            loadDashboard();
+            loadProjects();
+        }
+        
+        function selectProject(projectId) {
+            showNotification(`✅ Project selected!`, 'success');
+            // Could add more project selection logic here
+        }
+        
+        // ===== REQUIREMENTS =====
+        function loadRequirements() {
+            const projectFilter = document.getElementById('reqProjectSelector').value;
+            const tbody = document.getElementById('requirementsTable');
+            
+            let filteredReqs = projectFilter 
+                ? data.requirements.filter(r => r.projectId === projectFilter)
+                : data.requirements;
+            
+            if (filteredReqs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No requirements yet. Select a project and add requirements.</td></tr>';
+            } else {
+                tbody.innerHTML = filteredReqs.map(req => {
+                    const project = data.projects.find(p => p.id === req.projectId);
+                    const tcCount = data.testCases.filter(tc => tc.requirementId === req.id).length;
+                    return `
+                        <tr>
+                            <td><strong>${req.id}</strong></td>
+                            <td>${req.title}</td>
+                            <td><span class="link-badge">${project ? project.name : 'N/A'}</span></td>
+                            <td>${req.type}</td>
+                            <td><span class="priority-dot ${req.priority.toLowerCase()}"></span>${req.priority}</td>
+                            <td><span class="status-badge approved">${req.status}</span></td>
+                            <td>${tcCount} test case(s)</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+        
+        function submitRequirement() {
+            const projectId = document.getElementById('reqProject').value;
+            const title = document.getElementById('reqTitle').value;
+            const description = document.getElementById('reqDescription').value;
+            const type = document.getElementById('reqType').value;
+            const priority = document.getElementById('reqPriority').value;
+            
+            if (!projectId || !title || !description) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const requirement = {
+                id: generateId('REQ'),
+                projectId,
+                title,
+                description,
+                type,
+                priority,
+                status: 'Approved',
+                createdBy: currentUser.name,
+                createdAt: new Date().toISOString()
+            };
+            
+            data.requirements.push(requirement);
+            saveData();
+            
+            console.log('Requirement created:', requirement);
+            console.log('Total requirements now:', data.requirements.length);
+            
+            closeModal('createRequirementModal');
+            showNotification('✅ Requirement added successfully!');
+            
+            // Clear form
+            document.getElementById('reqTitle').value = '';
+            document.getElementById('reqDescription').value = '';
+            
+            updateProjectSelectors();
+            loadDashboard();
+            loadRequirements();
+        }
+        
+        // ===== TEST CASES =====
+        function loadRequirementsForTestCase() {
+            const projectId = document.getElementById('tcProject').value;
+            const reqSelector = document.getElementById('tcRequirement');
+            const reqHint = document.getElementById('reqHint');
+            
+            console.log('Loading requirements for project:', projectId);
+            console.log('Available requirements:', data.requirements);
+            
+            reqSelector.innerHTML = '<option value="">Select Requirement</option>';
+            
+            if (projectId) {
+                const reqs = data.requirements.filter(r => r.projectId === projectId);
+                console.log('Filtered requirements:', reqs);
+                
+                if (reqs.length === 0) {
+                    const option = document.createElement('option');
+                    option.value = "";
+                    option.textContent = "No requirements for this project";
+                    option.disabled = true;
+                    reqSelector.appendChild(option);
+                    reqHint.style.display = 'block';
+                } else {
+                    reqs.forEach(req => {
+                        const option = document.createElement('option');
+                        option.value = req.id;
+                        option.textContent = `${req.id} - ${req.title}`;
+                        reqSelector.appendChild(option);
+                    });
+                    reqHint.style.display = 'none';
+                }
+            } else {
+                reqHint.style.display = 'none';
+            }
+        }
+        
+        function loadTestCases() {
+            const projectFilter = document.getElementById('tcProjectSelector').value;
+            const tbody = document.getElementById('testCasesTable');
+            
+            let filteredTCs = projectFilter 
+                ? data.testCases.filter(tc => tc.projectId === projectFilter)
+                : data.testCases;
+            
+            if (filteredTCs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No test cases yet. Click "Create Test Case" to add one.</td></tr>';
+            } else {
+                tbody.innerHTML = filteredTCs.map(tc => {
+                    const project = data.projects.find(p => p.id === tc.projectId);
+                    const requirement = data.requirements.find(r => r.id === tc.requirementId);
+                    return `
+                        <tr>
+                            <td><strong>${tc.id}</strong></td>
+                            <td>${tc.title}</td>
+                            <td><span class="link-badge">${project ? project.name : 'N/A'}</span></td>
+                            <td><span class="link-badge">${requirement ? requirement.id : 'N/A'}</span></td>
+                            <td>${tc.type}</td>
+                            <td><span class="priority-dot ${tc.priority.toLowerCase()}"></span>${tc.priority}</td>
+                            <td><span class="status-badge success">${tc.status}</span></td>
+                            <td><button class="btn btn-sm btn-primary" onclick="executeTest('${tc.id}', '${tc.title}', '${tc.projectId}', '${tc.requirementId}')">Execute</button></td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+        
+        function submitTestCase() {
+            const projectId = document.getElementById('tcProject').value;
+            const requirementId = document.getElementById('tcRequirement').value;
+            const title = document.getElementById('tcTitle').value;
+            const type = document.getElementById('tcType').value;
+            const priority = document.getElementById('tcPriority').value;
+            
+            if (!projectId || !requirementId || !title || !type) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const testCase = {
+                id: generateId('TC'),
+                projectId,
+                requirementId,
+                title,
+                type,
+                priority,
+                status: 'Ready',
+                preconditions: document.getElementById('tcPreconditions').value,
+                testSteps: document.getElementById('tcSteps').value,
+                expectedResult: document.getElementById('tcExpected').value,
+                createdBy: currentUser.name,
+                createdAt: new Date().toISOString()
+            };
+            
+            data.testCases.push(testCase);
+            saveData();
+            closeModal('createTestCaseModal');
+            showNotification('✅ Test case created successfully!');
+            
+            // Clear form
+            document.getElementById('tcTitle').value = '';
+            document.getElementById('tcPreconditions').value = '';
+            document.getElementById('tcSteps').value = '';
+            document.getElementById('tcExpected').value = '';
+            
+            loadDashboard();
+            loadTestCases();
+        }
+        
+        // ===== EXECUTIONS =====
+        function executeTest(testCaseId, testCaseTitle, projectId, requirementId) {
+            const status = prompt('Enter test result:\n\nType: Passed, Failed, or Blocked');
+            if (!status) return;
+            
+            const normalizedStatus = status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
+            if (!['Passed', 'Failed', 'Blocked'].includes(normalizedStatus)) {
+                showNotification('Invalid status. Use: Passed, Failed, or Blocked', 'error');
+                return;
+            }
+            
+            const execution = {
+                id: generateId('EXE'),
+                projectId,
+                testCaseId,
+                testCaseTitle,
+                requirementId,
+                status: normalizedStatus,
+                executedBy: currentUser.name,
+                executedAt: new Date().toISOString(),
+                defectCreated: false,
+                defectId: null
+            };
+            
+            data.executions.push(execution);
+            saveData();
+            
+            // If failed or blocked, prompt to create defect
+            if (normalizedStatus === 'Failed' || normalizedStatus === 'Blocked') {
+                setTimeout(() => {
+                    const createDefect = confirm(`Test ${normalizedStatus}!\n\nWould you like to create a defect report for this test?`);
+                    if (createDefect) {
+                        openDefectModalFromExecution(execution, testCaseTitle, projectId, testCaseId);
+                    } else {
+                        showNotification(`✅ Test ${normalizedStatus}! Execution recorded.`);
+                    }
+                }, 300);
+            } else {
+                showNotification(`✅ Test ${normalizedStatus}! Execution recorded.`);
+            }
+            
+            loadDashboard();
+            loadExecutions();
+        }
+        
+        function openDefectModalFromExecution(execution, testCaseTitle, projectId, testCaseId) {
+            // Pre-fill defect form
+            document.getElementById('defExecutionId').value = execution.id;
+            document.getElementById('defTestCaseId').value = testCaseId;
+            document.getElementById('defProject').value = projectId;
+            document.getElementById('defTitle').value = `Defect: ${testCaseTitle}`;
+            document.getElementById('defDescription').value = `Failed during test execution ${execution.id}`;
+            
+            openModal('reportDefectModal');
+        }
+        
+        function loadExecutions() {
+            const projectFilter = document.getElementById('exeProjectSelector').value;
+            const tbody = document.getElementById('executionsTable');
+            
+            let filteredExes = projectFilter 
+                ? data.executions.filter(e => e.projectId === projectFilter)
+                : data.executions;
+            
+            if (filteredExes.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No executions yet. Execute a test case to see results here.</td></tr>';
+            } else {
+                tbody.innerHTML = filteredExes.slice().reverse().map(exe => {
+                    const project = data.projects.find(p => p.id === exe.projectId);
+                    const defect = exe.defectId ? data.defects.find(d => d.id === exe.defectId) : null;
+                    return `
+                        <tr>
+                            <td><strong>${exe.id}</strong></td>
+                            <td>${exe.testCaseTitle}</td>
+                            <td><span class="link-badge">${project ? project.name : 'N/A'}</span></td>
+                            <td><span class="status-badge ${exe.status.toLowerCase()}">${exe.status}</span></td>
+                            <td>${defect ? `<span class="link-badge">${defect.id}</span>` : '-'}</td>
+                            <td>${exe.executedBy}</td>
+                            <td>${new Date(exe.executedAt).toLocaleString()}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+        
+        // ===== DEFECTS =====
+        function loadDefects() {
+            const projectFilter = document.getElementById('defProjectSelector').value;
+            
+            let filteredDefs = projectFilter 
+                ? data.defects.filter(d => d.projectId === projectFilter)
+                : data.defects;
+            
+            const total = filteredDefs.length;
+            const open = filteredDefs.filter(d => d.status === 'Open').length;
+            const inProgress = filteredDefs.filter(d => d.status === 'In Progress').length;
+            const resolved = filteredDefs.filter(d => d.status === 'Resolved').length;
+            const closed = filteredDefs.filter(d => d.status === 'Closed').length;
+            
+            document.getElementById('defectTotal').textContent = total;
+            document.getElementById('defectOpen').textContent = open;
+            document.getElementById('defectInProgress').textContent = inProgress;
+            document.getElementById('defectResolved').textContent = resolved;
+            document.getElementById('defectClosed').textContent = closed;
+            
+            const tbody = document.getElementById('defectsTable');
+            if (filteredDefs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No defects reported yet.</td></tr>';
+            } else {
+                tbody.innerHTML = filteredDefs.map(def => {
+                    const project = data.projects.find(p => p.id === def.projectId);
+                    return `
+                        <tr>
+                            <td><strong>${def.id}</strong></td>
+                            <td>${def.title}</td>
+                            <td><span class="link-badge">${project ? project.name : 'N/A'}</span></td>
+                            <td>${def.executionId ? `<span class="link-badge">${def.executionId}</span>` : '-'}</td>
+                            <td>${def.testCaseId ? `<span class="link-badge">${def.testCaseId}</span>` : '-'}</td>
+                            <td><span class="status-badge danger">${def.severity}</span></td>
+                            <td><span class="status-badge open">${def.status}</span></td>
+                            <td>${def.reportedBy}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+        
+        function submitDefect() {
+            const projectId = document.getElementById('defProject').value;
+            const title = document.getElementById('defTitle').value;
+            const description = document.getElementById('defDescription').value;
+            const severity = document.getElementById('defSeverity').value;
+            const priority = document.getElementById('defPriority').value;
+            const executionId = document.getElementById('defExecutionId').value;
+            const testCaseId = document.getElementById('defTestCaseId').value;
+            
+            if (!projectId || !title || !description) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const defect = {
+                id: generateId('DEF'),
+                projectId,
+                executionId: executionId || null,
+                testCaseId: testCaseId || null,
+                title,
+                description,
+                severity,
+                priority,
+                status: 'Open',
+                stepsToReproduce: document.getElementById('defSteps').value,
+                reportedBy: currentUser.name,
+                createdAt: new Date().toISOString()
+            };
+            
+            data.defects.push(defect);
+            
+            // Link defect to execution if applicable
+            if (executionId) {
+                const execution = data.executions.find(e => e.id === executionId);
+                if (execution) {
+                    execution.defectCreated = true;
+                    execution.defectId = defect.id;
+                }
+            }
+            
+            saveData();
+            closeModal('reportDefectModal');
+            showNotification('✅ Defect reported successfully!');
+            
+            // Clear form
+            document.getElementById('defTitle').value = '';
+            document.getElementById('defDescription').value = '';
+            document.getElementById('defSteps').value = '';
+            document.getElementById('defExecutionId').value = '';
+            document.getElementById('defTestCaseId').value = '';
+            
+            loadDashboard();
+            loadDefects();
+            loadExecutions(); // Refresh to show linked defect
+        }
+        
+        // ===== TEST PLANS =====
+        function loadTestPlans() {
+            const tbody = document.getElementById('testPlansTable');
+            if (data.testPlans.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No test plans yet.</td></tr>';
+            } else {
+                tbody.innerHTML = data.testPlans.map(plan => {
+                    const project = data.projects.find(p => p.id === plan.projectId);
+                    return `
+                        <tr>
+                            <td><strong>${plan.id}</strong></td>
+                            <td>${plan.name}</td>
+                            <td><span class="link-badge">${project ? project.name : 'N/A'}</span></td>
+                            <td><span class="status-badge info">${project ? project.industry : 'N/A'}</span></td>
+                            <td><span class="status-badge success">${plan.status}</span></td>
+                            <td>${new Date(plan.createdAt).toLocaleDateString()}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+        
+        function submitTestPlan() {
+            const projectId = document.getElementById('planProject').value;
+            const name = document.getElementById('planName').value;
+            
+            if (!projectId || !name) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const plan = {
+                id: generateId('PLAN'),
+                projectId,
+                name,
+                description: document.getElementById('planDescription').value,
+                status: 'Planning',
+                createdAt: new Date().toISOString()
+            };
+            
+            data.testPlans.push(plan);
+            saveData();
+            closeModal('createTestPlanModal');
+            showNotification('✅ Test plan created successfully!');
+            
+            // Clear form
+            document.getElementById('planName').value = '';
+            document.getElementById('planDescription').value = '';
+            
+            loadTestPlans();
+        }
+        
+        // ===== RTM =====
+        function loadRTM() {
+            const projectId = document.getElementById('rtmProjectSelector').value;
+            const tbody = document.getElementById('rtmTable');
+            
+            if (!projectId) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Select a project to view traceability matrix.</td></tr>';
+                return;
+            }
+            
+            const requirements = data.requirements.filter(r => r.projectId === projectId);
+            
+            if (requirements.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No requirements for this project.</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = requirements.map(req => {
+                const testCases = data.testCases.filter(tc => tc.requirementId === req.id);
+                const tcIds = testCases.map(tc => tc.id).join(', ') || '-';
+                
+                // Get execution statuses
+                const executions = data.executions.filter(exe => 
+                    testCases.some(tc => tc.id === exe.testCaseId)
+                );
+                const passed = executions.filter(e => e.status === 'Passed').length;
+                const failed = executions.filter(e => e.status === 'Failed').length;
+                const blocked = executions.filter(e => e.status === 'Blocked').length;
+                
+                const execStatus = executions.length > 0 
+                    ? `✓ ${passed} / ✗ ${failed} / ⊘ ${blocked}`
+                    : '-';
+                
+                // Get linked defects
+                const defects = data.defects.filter(def => 
+                    testCases.some(tc => tc.id === def.testCaseId)
+                );
+                const defectIds = defects.map(d => d.id).join(', ') || '-';
+                
+                // Calculate coverage
+                const coverage = testCases.length > 0 ? '✅ Covered' : '❌ Not Covered';
+                
+                return `
+                    <tr>
+                        <td><strong>${req.id}</strong><br><small>${req.title}</small></td>
+                        <td>${tcIds !== '-' ? tcIds.split(', ').map(id => `<span class="link-badge">${id}</span>`).join(' ') : '-'}</td>
+                        <td>${execStatus}</td>
+                        <td>${defectIds !== '-' ? defectIds.split(', ').map(id => `<span class="link-badge">${id}</span>`).join(' ') : '-'}</td>
+                        <td>${coverage}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        // ===== REPORTS =====
+        function generateReport(type) {
+            const totalProjects = data.projects.length;
+            const totalReqs = data.requirements.length;
+            const totalTCs = data.testCases.length;
+            const totalExes = data.executions.length;
+            const passed = data.executions.filter(e => e.status === 'Passed').length;
+            const failed = data.executions.filter(e => e.status === 'Failed').length;
+            const totalDefs = data.defects.length;
+            const openDefs = data.defects.filter(d => d.status === 'Open').length;
+            
+            const passRate = totalExes > 0 ? ((passed / totalExes) * 100).toFixed(1) : 0;
+            
+            let message = `📊 ${type.toUpperCase()} REPORT\n\n`;
+            message += `Generated: ${new Date().toLocaleString()}\n`;
+            message += `Generated By: ${currentUser.name}\n\n`;
+            
+            if (type === 'summary') {
+                message += `=== PROJECTS ===\n`;
+                message += `Total Projects: ${totalProjects}\n\n`;
+                message += `=== REQUIREMENTS ===\n`;
+                message += `Total Requirements: ${totalReqs}\n\n`;
+                message += `=== TEST EXECUTION ===\n`;
+                message += `Total Test Cases: ${totalTCs}\n`;
+                message += `Total Executions: ${totalExes}\n`;
+                message += `✓ Passed: ${passed}\n`;
+                message += `✗ Failed: ${failed}\n`;
+                message += `Pass Rate: ${passRate}%\n\n`;
+                message += `=== DEFECTS ===\n`;
+                message += `Total Defects: ${totalDefs}\n`;
+                message += `Open Defects: ${openDefs}\n`;
+            } else if (type === 'traceability') {
+                message += `=== TRACEABILITY ===\n\n`;
+                data.projects.forEach(proj => {
+                    const reqs = data.requirements.filter(r => r.projectId === proj.id);
+                    const tcs = data.testCases.filter(tc => tc.projectId === proj.id);
+                    const coverage = reqs.length > 0 ? ((tcs.length / reqs.length) * 100).toFixed(1) : 0;
+                    message += `Project: ${proj.name}\n`;
+                    message += `Requirements: ${reqs.length}\n`;
+                    message += `Test Cases: ${tcs.length}\n`;
+                    message += `Coverage: ${coverage}%\n\n`;
+                });
+            } else if (type === 'defects') {
+                message += `=== DEFECT ANALYSIS ===\n\n`;
+                message += `Total Defects: ${totalDefs}\n`;
+                message += `Open: ${openDefs}\n`;
+                message += `In Progress: ${data.defects.filter(d => d.status === 'In Progress').length}\n`;
+                message += `Resolved: ${data.defects.filter(d => d.status === 'Resolved').length}\n`;
+                message += `Closed: ${data.defects.filter(d => d.status === 'Closed').length}\n\n`;
+                message += `By Severity:\n`;
+                message += `Critical: ${data.defects.filter(d => d.severity === 'Critical').length}\n`;
+                message += `High: ${data.defects.filter(d => d.severity === 'High').length}\n`;
+                message += `Medium: ${data.defects.filter(d => d.severity === 'Medium').length}\n`;
+                message += `Low: ${data.defects.filter(d => d.severity === 'Low').length}\n`;
+            }
+            
+            alert(message);
+            showNotification('✅ Report generated successfully!');
+        }
+        
+        // ===== INIT =====
+        window.onload = function() {
+            loadData();
+            
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showApp();
+            }
+        };
+    </script>
+</body>
+</html>
